@@ -24,8 +24,21 @@ header{height:58px}strong{font-style:italic;font-weight:bold}strong:before{displ
 @media(min-width:740px) and (min-height:551px){#game:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 286px;grid-template-rows:auto auto 1fr auto auto;gap:14px}#view{height:100%;grid-row:1/6;grid-column:1}#tools{flex-wrap:wrap;align-self:start}#tools button{padding:10px 12px}#dock{grid-column:2;grid-row:5;--diam:280px;margin-top:140px}#info{height:134px;position:absolute;bottom:100%;width:100%;align-items:center;text-align:center;padding:0;gap:5px}#guide{display:block}#ink{display:none}}
 @media(min-width:740px) and (max-height:700px){#dock{margin-top:110px!important}}
 @media(max-width:365px){#msg{font-size:11px}#guide{font-size:10px}#turn button{padding:3px 9px}}
+body:has(#game:not([hidden])){max-width:1440px}
+#game:not([hidden]){margin-right:-16px;padding-right:16px}
+#view{background:radial-gradient(ellipse at 42% 26%,#fff8e9a1,transparent 77%),repeating-linear-gradient(90deg,#78553708 0 1px,transparent 1px 3px),#e8dfce}
+#palette{top:5%;right:calc(10px - var(--diam)*.14);background:none;box-shadow:none;border-radius:0;overflow:visible}
+#palette:before{display:none}
+#palette .board{position:absolute;inset:0;width:100%;height:100%;background:none;pointer-events:none;border-radius:0;filter:drop-shadow(-3px 4px 4px #461e0b42)}
+#palette button{width:17.5%;height:17.5%;border:none;border-radius:64% 36% 49% 51% / 64% 47% 53% 36%;box-shadow:inset 1px 2px 3px #fff9,inset -2px -4px 5px #0004,1px 3px 3px #431d1266;background-image:radial-gradient(ellipse at 34% 17%,#fff9,transparent 24%),linear-gradient(155deg,#fff1,transparent 52%,#0002)}
+#palette button:nth-child(3n){border-radius:49% 51% 67% 33% / 37% 56% 44% 63%}
+#palette button:nth-child(3n+1){border-radius:33% 67% 47% 53% / 56% 53% 47% 44%}
+#palette button:after{content:'';position:absolute;inset:9% 12%;border-top:2px solid #fff9;border-bottom:1px solid #ffffff69;border-radius:63% 37% 70% 30%;transform:rotate(-21deg);pointer-events:none}
+#palette button.selected{outline:2px solid #fffaf0;outline-offset:3px}
+#dock{height:calc(var(--diam)*.65)}
+@media(min-width:740px) and (min-height:551px){#dock{--diam:min(324px,40dvh);margin-top:145px}#palette{right:calc(10px - var(--diam)*.143)}}
 </style>
-<header><strong>Sävy</strong><small id="brand">8BIT MEDIA · 0.2</small><button hidden id="back">Uusi kuva</button></header>
+<header><strong>Sävy</strong><small id="brand">8BIT MEDIA · 0.3</small><button hidden id="back">Uusi kuva</button></header>
 <main id="home">
 <svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" preserveAspectRatio="xMidYMid slice" width="520" height="310">
 <path fill="#f7cfab" d="M0 0H520V310H0Z"/><circle fill="#fff0bd" cx="327" cy="99" r="61"/>
@@ -45,7 +58,24 @@ header{height:58px}strong{font-style:italic;font-weight:bold}strong:before{displ
 <div class="row"><label for="limit">Värejä enintään</label><select id="limit"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select></div>
 <input hidden id="file" type="file" accept="image/*"><button class="primary" id="pick">＋　Valitse oma kuva</button>
 <button id="demo">Kokeile maisemakuvaa</button><p style="font-size:12px;margin-top:12px">Kuvasi käsitellään vain tällä laitteella.</p></main>
-<section hidden id="game"><div class="row"><b id="count"></b><button id="save" class="primary">Tallenna kuva</button></div><progress id="bar"></progress><canvas id="view"></canvas><div class="row" id="tools"><button id="undo">Kumoa</button><button id="minus">−</button><button id="fit">Sovita</button><button id="plus">＋</button><button id="hint">Etsi väri</button></div><div id="dock"><div id="info"><span id="ink" aria-hidden="true"></span><div id="msg" role="status"></div><div id="guide">Pyöritä palettia ja valitse sävy. Siirrä kuvaa kahdella sormella.</div><div id="turn"><button id="prev" aria-label="Edelliset värit">‹</button><button id="next" aria-label="Seuraavat värit">›</button></div></div><div id="palette" role="group" aria-label="Pyöritettävä väripaletti"></div></div></section>
+<section hidden id="game"><div class="row"><b id="count"></b><button id="save" class="primary">Tallenna kuva</button></div><progress id="bar"></progress><canvas id="view"></canvas><div class="row" id="tools"><button id="undo">Kumoa</button><button id="minus">−</button><button id="fit">Sovita</button><button id="plus">＋</button><button id="hint">Etsi väri</button></div><div id="dock"><div id="info"><span id="ink" aria-hidden="true"></span><div id="msg" role="status"></div><div id="guide">Pyöritä palettia ja valitse sävy. Siirrä kuvaa kahdella sormella.</div><div id="turn"><button id="prev" aria-label="Edelliset värit">‹</button><button id="next" aria-label="Seuraavat värit">›</button></div></div><div id="palette" role="group" aria-label="Pyöritettävä väripaletti"><svg class="board" aria-hidden="true" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="oak" x2=".64" y2="1"><stop stop-color="#92512c"/><stop offset=".19" stop-color="#edbc80"/><stop offset=".42" stop-color="#cf8a54"/><stop offset=".64" stop-color="#ac5f34"/><stop offset="1" stop-color="#713817"/></linearGradient>
+<pattern id="grain" width="300" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+<path d="M0 5Q60 1 101 5T206 5T300 5M0 10Q58 4 120 12T300 10M0 29C130 30 180 7 300 29M0 35C124 38 143 11 300 35M0 40Q90 31 200 39T300 40" stroke="#60230c" opacity=".29" fill="none" stroke-width=".9"/>
+<path d="M0 7Q60 3 101 7T206 7T300 7M0 31C130 32 180 9 300 31" stroke="#ffe0a2" opacity=".45" fill="none"/>
+</pattern>
+<path id="slab" fill-rule="evenodd" d="M11 174C-3 100 48 34 107 13C167 -9 248 12 282 68C305 106 292 147 260 155C234 161 221 132 200 141C175 152 188 177 202 201C231 250 172 282 109 268C54 256 19 218 11 174Z M138 113C165 97 186 121 171 146C151 178 113 165 119 141Q122 123 138 113Z"/>
+</defs>
+<use href="#slab" y="6" fill="#593019" stroke="#4c2412" stroke-width="3"/>
+<use href="#slab" y="3" fill="#995024" stroke="#713a1b" stroke-width="2"/>
+<use href="#slab" fill="url(#oak)" stroke="#ffdda1" stroke-width="2.5"/>
+<use href="#slab" fill="url(#grain)" stroke="#723815" stroke-width=".85"/>
+<path d="M47 148Q64 105 109 91L90 104L110 100Q74 118 47 148M65 158Q81 128 111 122L92 131L105 130Z" fill="#3c5950" opacity=".56"/>
+<path d="M137 77Q177 60 214 104L199 96L206 107Q177 85 137 77" fill="#8c321c" opacity=".6"/>
+<path d="M85 183Q133 166 171 191L153 187L162 195Q130 178 85 183" fill="#ffe4ba" opacity=".68"/>
+</svg>
+</div></div></section>
 <script>
 const $=id=>document.getElementById(id), v=$('view'),ctx=v.getContext('2d'),layer=document.createElement('canvas'),g=layer.getContext('2d'),pal=$('palette');
 let photo,W,H,N,ids,areas,colors,selected,steps,scale,x,y;
@@ -101,19 +131,22 @@ function build(img){
 }
 let offset=0,spin=null,mask,historyPaint=[],remaining=[],stroke=null;
 const wrap=n=>(n%colors.length+colors.length)%colors.length;
+const board=pal.firstElementChild;
 function wheel(){
- pal.replaceChildren();
- const count=Math.min(9,colors.length),delta=2*Math.PI/count;
+ pal.replaceChildren(board);
+ const count=9,delta=2*Math.PI/count;
  pal.style.setProperty?.('--rotation',(-offset*delta)+'rad');
  for(let j=Math.round(offset)-Math.floor(count/2);j<Math.round(offset)+Math.ceil(count/2);j++){
- let t=(j-offset)*delta,i=wrap(j),[r,g,b]=colors[i],el=document.createElement('button');
- el.style.left=50+36*Math.sin(t)+'%';el.style.top=50-36*Math.cos(t)+'%';
+ if(Math.abs(j-Math.round(offset))>Math.floor(colors.length/2)||colors.length%2===0&&j-Math.round(offset)===-colors.length/2)continue;
+ let t=(j-offset)*delta-.42,i=wrap(j),[r,g,b]=colors[i],el=document.createElement('button');
+ if(t < -2.22 || t > 1.17)continue;
+ el.style.left=50+34*Math.sin(t)+'%';el.style.top=50-34*Math.cos(t)+'%';
  el.style.backgroundColor='rgb('+colors[i]+')';el.style.color=r*.3+g*.6+b*.1>145?'#302821':'white';
- el.className=i===selected?'selected':'';el.disabled=!remaining[i];el.textContent=remaining[i]?i+1:'✓';el.title='Väri '+(i+1)+' · '+remaining[i]+' jäljellä';el.dataset.index=i;el.tabIndex=Math.cos(t)>-.24?0:-1;
+ el.className=i===selected?'selected':'';el.disabled=!remaining[i];el.textContent=remaining[i]?i+1:'✓';el.title='Väri '+(i+1)+' · '+remaining[i]+' jäljellä';el.dataset.index=i;el.tabIndex=0;
  el.onclick=e=>{if(e.detail===0)choose(i)};pal.append(el)
  }}
 function choose(i){if(!remaining[i]||pts.size)return;selected=i;offset=i;update()}
-function turn(n){offset=Math.round(offset)+n;wheel()}
+function turn(n){offset=wrap(Math.round(offset)+n);wheel()}
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 pal.onwheel=e=>{e.preventDefault();turn(Math.sign(e.deltaY||e.deltaX))};
 function angle(e){let b=pal.getBoundingClientRect();return Math.atan2(e.clientY-b.y-b.height/2,e.clientX-b.x-b.width/2)}
@@ -124,7 +157,7 @@ pal.onpointermove=e=>{
  if(!spin||e.pointerId!==spin.id)return;
  if(!spin.drag&&Math.hypot(e.clientX-spin.x,e.clientY-spin.y)<5)return;
  spin.drag=true;let a=angle(e),d=a-spin.a;spin.a=a;
- offset-=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(colors.length,9)/(2*Math.PI);wheel()
+ offset-=Math.atan2(Math.sin(d),Math.cos(d))*9/(2*Math.PI);wheel()
 };
 pal.onpointerup=pal.onpointercancel=pal.onlostpointercapture=e=>{
  if(!spin||spin.id!==e.pointerId)return;let s=spin;spin=null;
@@ -144,18 +177,55 @@ function update(){
  $('hint').disabled=!left[selected];$('msg').textContent=steps.length===areas.length?'Valmista!':'Väri '+(selected+1)+' · '+left[selected]+' jäljellä';draw()
 }
 function resize(){if($('game').hidden)return;let r=v.getBoundingClientRect(),s=Math.min(devicePixelRatio,3);v.width=r.width*s;v.height=r.height*s;fit()}
-function fit(){scale=Math.min(v.width/W,v.height/H);x=(v.width-W*scale)/2;y=(v.height-H*scale)/2;draw()}
+function frameWidth(){return Math.min(v.width*.053,v.height*.053,27*v.width/v.clientWidth)}
+function fittedScale(){let margin=2.45*frameWidth();return Math.min((v.width-margin)/W,(v.height-margin)/H)}
+function frame(){
+ const t=frameWidth(),w=W*scale,h=H*scale;
+ if(x<-t&&y<-t&&x+w>v.width+t&&y+h>v.height+t)return;
+ ctx.save();ctx.translate(x,y);
+ ctx.shadowColor='#43251673';ctx.shadowBlur=t*.48;ctx.shadowOffsetY=t*.22;
+ ctx.fillStyle='#422813';ctx.fillRect(-t,-t,w+2*t,h+2*t);
+ ctx.shadowColor='transparent';
+ const profile=['#37200f','#b98239','#ffe2a0','#9c5e23','#4a290f','#76431d','#b17830','#eab963','#f8d887','#623510','#c39042','#ffe5a0','#834718','#452310'];
+ for(let side=0;side<4;side++){
+ const length=side%2?h:w;
+ ctx.save();ctx.translate([0,w,w,0][side],[0,0,h,h][side]);ctx.rotate(side*Math.PI/2);
+ ctx.beginPath();ctx.moveTo(-t,-t);ctx.lineTo(length+t,-t);ctx.lineTo(length,0);ctx.lineTo(0,0);ctx.closePath();ctx.clip();
+ let bevel=ctx.createLinearGradient(0,-t,0,0);
+ profile.forEach((c,i)=>bevel.addColorStop(i/(profile.length-1),c));
+ ctx.fillStyle=bevel;ctx.fillRect(-t,-t,length+2*t,t);
+ ctx.fillStyle=['#fff2b51c','#320f0040','#37180026','#ffebad18'][side];ctx.fillRect(-t,-t,length+t*2,t);
+ ctx.lineWidth=.065*t;ctx.strokeStyle='#4b250c';ctx.beginPath();ctx.moveTo(-t,-t);ctx.lineTo(0,0);ctx.stroke();
+ const first=Math.max(0,Math.floor(([ -x,-y,x+w-v.width,y+h-v.height ][side]-t)/(.34*t)));
+ for(let j=first;j*.34*t<Math.min(length,(first+4)*.34*t+Math.max(v.width,v.height));j++){
+ let u=(j+.5)*.34*t;
+ ctx.fillStyle='#613712';ctx.beginPath();ctx.arc(u,-.43*t,.105*t,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#ffe79e';ctx.beginPath();ctx.arc(u-.018*t,-.46*t,.075*t,0,Math.PI*2);ctx.fill()
+ }
+ for(let end of [0,1]){
+ ctx.save();ctx.translate(end*length,0);ctx.scale(end?-t:t,t);
+ ctx.fillStyle='#ffe5a2';ctx.strokeStyle='#60320b';ctx.lineWidth=.042;
+ for(let j=0;j<3&&j*.72<length/t/2;j++){
+ ctx.beginPath();ctx.moveTo(-.38+j*.72,-.44);ctx.bezierCurveTo(.04+j*.72,-.94,.39+j*.72,-.79,.61+j*.72,-.66);ctx.quadraticCurveTo(.16+j*.72,-.66,-.38+j*.72,-.44);ctx.fill();ctx.stroke()
+ }
+ ctx.restore()
+ }
+ ctx.restore()
+ }
+ ctx.restore()
+}
+function fit(){scale=fittedScale();x=(v.width-W*scale)/2;y=(v.height-H*scale)/2;draw()}
 function draw(){
  let w=v.width,h=v.height;
  x=Math.min(w/2,Math.max(w/2-W*scale,x));y=Math.min(h/2,Math.max(h/2-H*scale,y));
- ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;ctx.drawImage(layer,x,y,W*scale,H*scale);
+ ctx.clearRect(0,0,w,h);frame();ctx.imageSmoothingEnabled=false;ctx.drawImage(layer,x,y,W*scale,H*scale);
  ctx.textAlign='center';ctx.textBaseline='middle';let u=w/v.clientWidth;
  for(let a of areas)if(!a.done&&!mask[a.at]){let X=x+(a.at%W+.5)*scale,Y=y+(Math.floor(a.at/W)+.5)*scale;
  let size=Math.min(16*u,1.55*a.radius*scale/Math.max(1,String(a.c+1).length*.65));
  if(size<9*u||X<0||Y<0||X>w||Y>h)continue;
  ctx.font='600 '+size+'px system-ui';ctx.fillStyle=a.c===selected?'#88391f':'#786d64';ctx.fillText(a.c+1,X,Y)}
 }
-function zoom(f,X=v.width/2,Y=v.height/2){let base=Math.min(v.width/W,v.height/H),s=Math.max(base,Math.min(base*64,scale*f));x=X-(X-x)*s/scale;y=Y-(Y-y)*s/scale;scale=s;draw()}
+function zoom(f,X=v.width/2,Y=v.height/2){let base=fittedScale(),s=Math.max(base,Math.min(base*64,scale*f));x=X-(X-x)*s/scale;y=Y-(Y-y)*s/scale;scale=s;draw()}
 $('fit').onclick=fit;$('plus').onclick=()=>zoom(1.6);$('minus').onclick=()=>zoom(.625);
 $('hint').onclick=()=>{let a=areas.find(a=>!a.done&&a.c===selected);if(!a)return;scale=Math.max(Math.min(v.width/W,v.height/H)*2,Math.min(v.width,v.height)/Math.max(12,a.radius*6));x=v.width/2-(a.at%W+.5)*scale;y=v.height/2-(Math.floor(a.at/W)+.5)*scale;draw()};
 function reveal(){offset=selected;update()}
@@ -233,4 +303,5 @@ $('save').onclick=()=>{let c=document.createElement('canvas');c.width=W*4;c.heig
  let f=new File([blob],'Savy.png',{type:'image/png'});try{if(navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
  let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=f.name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)})}
 </script></html>
+
 
