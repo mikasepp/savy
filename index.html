@@ -57,8 +57,21 @@ body:has(#game:not([hidden])){max-width:1440px}
 @media(min-width:740px) and (min-height:551px){#dock{--diam:286px;margin-top:96px!important}#info{height:94px}}
 @media(orientation:landscape) and (max-height:550px){#dock{--diam:196px;margin-bottom:2px}#info{width:63px}#guide,#msg,#batch{font-size:10px}#palette button{font-size:13px}}
 @media(max-width:370px){#brand{display:none}#msg,#guide,#batch{font-size:11px}}
-#journal{max-height:88dvh;overflow:auto}#journal h2{font-size:23px}#journal .row{position:sticky;top:-22px;background:#fff9ed;padding:5px 0}#task,#brief{color:#396250;font-size:14px;font-weight:600}#brief{margin-top:8px}#goals b{align-self:center}</style>
-<header><strong>Sävy</strong><small id="brand">8BIT MEDIA · 0.5</small><button id="stats" aria-label="Pisteet, päiväputki ja viikkohaasteet"></button><button hidden id="back">Etusivu</button></header>
+#journal{max-height:88dvh;overflow:auto}#journal h2{font-size:23px}#journal .row{position:sticky;top:-22px;background:#fff9ed;padding:5px 0}#task,#brief{color:#396250;font-size:14px;font-weight:600}#brief{margin-top:8px}#goals b{align-self:center}
+#highlightLabel{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:44px;font-size:13px;font-weight:600;touch-action:manipulation}
+#highlight{appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;width:38px;height:22px;border-radius:20px;background:#95897e;padding:3px;transition:background .16s}
+#highlight:checked{background:#42685c}
+#highlight:before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:#fffcf6;box-shadow:0 1px 3px #321b1055;transition:transform .16s}
+#highlight:checked:before{transform:translateX(16px)}
+#highlight:focus-visible{outline:2px solid #a74932;outline-offset:3px}
+@media(max-width:390px),(min-width:740px),(orientation:landscape) and (max-height:550px){
+ #highlightLabel{flex-direction:column;gap:2px;font-size:11px}
+ #game #save{padding:9px 10px;font-size:13px}
+ #count{font-size:12px}
+ .saveDetail{display:none}
+}
+</style>
+<header><strong>Sävy</strong><small id="brand">8BIT MEDIA · 0.5.1</small><button id="stats" aria-label="Pisteet, päiväputki ja viikkohaasteet"></button><button hidden id="back">Etusivu</button></header>
 <div hidden id="warning">Tallennus ei onnistunut. Tarkista selaimen tallennustila.</div>
 <dialog id="journal"><div class="row"><small>OMA ATELJEE</small><button id="close4">Sulje</button></div><h2 id="daily"></h2>
 <p>Päivän ensimmäinen veto tai täyttö tuo 10 pistettä. Jokainen peräkkäinen päivä lisää palkintoa viidellä pisteellä, enintään 40 pisteeseen asti.</p>
@@ -84,7 +97,7 @@ body:has(#game:not([hidden])){max-width:1440px}
 <button id="resume" hidden>Jatka viimeisintä työtä</button><div class="row"><label for="limit">Värejä enintään</label><select id="limit"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select></div>
 <input hidden id="file" type="file" accept="image/*"><button class="primary" id="pick">＋　Valitse oma kuva</button>
 <button id="demo">Kokeile maisemakuvaa</button><button id="weekly" style="margin-top:8px;color:#416456;background:#e4ecdf"></button><div id="brief"></div><p style="font-size:12px;margin-top:12px">Kuvasi käsitellään vain tällä laitteella.</p></main>
-<section hidden id="game"><div class="row"><b id="count"></b><button id="save" class="primary">Tallenna kuva</button></div><progress id="bar"></progress><canvas id="view"></canvas><div class="row" id="tools"><button id="undo">Kumoa</button><button id="minus">−</button><button id="fit">Sovita</button><button id="plus">＋</button><button id="hint">Etsi väri</button></div><div id="dock"><div id="info"><span id="ink"></span><b id="batch"></b><div id="msg" role="status"></div><div id="guide"></div></div><div id="palette" role="group" aria-label="Värisarja"><svg class="board" aria-hidden="true" viewBox="0 0 300 162" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<section hidden id="game"><div class="row"><b id="count"></b><label id="highlightLabel">Korostus<input id="highlight" type="checkbox" role="switch" checked></label><button id="save" class="primary">Tallenna<span class="saveDetail"> kuva</span></button></div><progress id="bar"></progress><canvas id="view"></canvas><div class="row" id="tools"><button id="undo">Kumoa</button><button id="minus">−</button><button id="fit">Sovita</button><button id="plus">＋</button><button id="hint">Etsi väri</button></div><div id="dock"><div id="info"><span id="ink"></span><b id="batch"></b><div id="msg" role="status"></div><div id="guide"></div></div><div id="palette" role="group" aria-label="Värisarja"><svg class="board" aria-hidden="true" viewBox="0 0 300 162" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="oak" x2=".64" y2="1"><stop stop-color="#92512c"/><stop offset=".19" stop-color="#edbc80"/><stop offset=".42" stop-color="#cf8a54"/><stop offset=".64" stop-color="#ac5f34"/><stop offset="1" stop-color="#713817"/></linearGradient>
 <pattern id="grain" width="300" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
@@ -341,10 +354,16 @@ function wheel(){
  $('batch').textContent='Sarja '+(1+start/8)+'/'+Math.ceil(colors.length/8);
  $('guide').textContent=filled+' / '+(end-start)+' väriä valmiina'
 }
+const highlight=$('highlight');
+try{highlight.checked=localStorage.getItem('savy.highlight')!=='off'}catch{}
+highlight.onchange=()=>{
+ try{localStorage.setItem('savy.highlight',highlight.checked?'on':'off')}catch{}
+ update()
+};
 function update(){
  let left=colors.map(()=>0),im=g.createImageData(W,H),d=im.data;
  for(let a of areas){if(!a.done)left[a.c]++;
- let color=a.done?colors[a.c]:a.c===selected?[250,217,168]:[255,253,248];
+ let color=a.done?colors[a.c]:highlight.checked&&a.c===selected?[250,217,168]:[255,253,248];
  for(let i of a.p){let edge=!a.done&&((i%W&&ids[i-1]!==ids[i])||(i>=W&&ids[i-W]!==ids[i]));
  let rgb=mask[i]?colors[a.c]:edge?[160,145,129]:color;for(let j=0;j<3;j++)d[4*i+j]=rgb[j];d[4*i+3]=255}}
  g.putImageData(im,0,0);
@@ -400,7 +419,7 @@ function draw(){
  for(let a of areas)if(!a.done&&!mask[a.at]){let X=x+(a.at%W+.5)*scale,Y=y+(Math.floor(a.at/W)+.5)*scale;
  let size=Math.min(16*u,1.55*a.radius*scale/Math.max(1,String(a.c+1).length*.65));
  if(size<9*u||X<0||Y<0||X>w||Y>h)continue;
- ctx.font='600 '+size+'px system-ui';ctx.fillStyle=a.c===selected?'#88391f':'#786d64';ctx.fillText(a.c+1,X,Y)}
+ ctx.font='600 '+size+'px system-ui';ctx.fillStyle=highlight.checked&&a.c===selected?'#88391f':'#786d64';ctx.fillText(a.c+1,X,Y)}
 }
 function zoom(f,X=v.width/2,Y=v.height/2){let base=fittedScale(),s=Math.max(base,Math.min(base*64,scale*f));x=X-(X-x)*s/scale;y=Y-(Y-y)*s/scale;scale=s;draw()}
 $('fit').onclick=fit;$('plus').onclick=()=>zoom(1.6);$('minus').onclick=()=>zoom(.625);
